@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/feedback_request.json",
+  "title": "FeedbackRequest",
+  "description": "TechPulse 反馈提交/Webhook 回调 JSON 契约，兼容 POST /api/feedback。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "token",
+    "article_id",
+    "action"
+  ],
+  "properties": {
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "itsdangerous 无状态签名令牌。"
+    },
+    "article_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "被反馈文章 ID，必须与令牌内 article_id 一致。"
+    },
+    "action": {
+      "type": "string",
+      "enum": ["useful", "useless", "mute_source", "block_source"],
+      "description": "反馈动作；block_source 为 mute_source 的 Webhook 兼容别名。"
+    }
+  }
+}

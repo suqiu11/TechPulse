@@ -1,0 +1,114 @@
+sources:
+  - id: simon-willison
+    name: Simon Willison's Weblog
+    url: https://simonwillison.net/atom/everything/
+    type: rss
+    fetch_interval_minutes: 30
+    is_official: false
+    is_blocked: false
+
+  - id: linux-do-latest
+    name: LINUX DO Latest
+    url: https://linux.do/latest.rss
+    type: rss
+    fetch_interval_minutes: 30
+    is_official: false
+    is_blocked: false
+
+  - id: v2ex-tech
+    name: V2EX Tech
+    url: https://www.v2ex.com/feed/tab/tech.xml
+    type: rss
+    fetch_interval_minutes: 30
+    is_official: false
+    is_blocked: false
+
+  - id: nodeseek-rss
+    name: NodeSeek RSS
+    url: https://rss.nodeseek.com/
+    type: rss
+    fetch_interval_minutes: 30
+    is_official: false
+    is_blocked: false
+
+  - id: naixi-forum
+    name: Naixi Forum
+    url: https://forum.naixi.net/latest.rss
+    type: rss
+    fetch_interval_minutes: 30
+    is_official: false
+    is_blocked: false
+
+  - id: ruanyifeng-blog
+    name: Ruan Yifeng Blog
+    url: https://www.ruanyifeng.com/blog/atom.xml
+    type: rss
+    fetch_interval_minutes: 30
+    is_official: false
+    is_blocked: false
+
+  - id: coolshell
+    name: 酷壳 – CoolShell
+    url: https://coolshell.cn/feed
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: false
+    is_blocked: false
+
+  - id: meituan-tech
+    name: 美团技术团队
+    url: https://tech.meituan.com/feed/
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: true
+    is_blocked: false
+
+  - id: didi-tech
+    name: 滴滴技术
+    url: https://blog.didi.cn/feed
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: true
+    is_blocked: false
+
+  - id: julia-evans
+    name: Julia Evans
+    url: https://jvns.ca/atom.xml
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: false
+    is_blocked: false
+
+  - id: dan-luu
+    name: Dan Luu
+    url: https://danluu.com/atom.xml
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: false
+    is_blocked: false
+
+  - id: eli-bendersky
+    name: Eli Bendersky's Website
+    url: https://eli.thegreenplace.net/feeds/all.atom.xml
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: false
+    is_blocked: false
+
+  - id: bytedance-tech
+    name: 字节跳动技术团队
+    url: https://blog.bytebytego.com/feed
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: true
+    is_blocked: false
+
+  - id: tencent-teg
+    name: 腾讯技术工程
+    url: https://cloud.tencent.com/developer/column/86878/feed
+    type: rss
+    fetch_interval_minutes: 60
+    is_official: true
+    is_blocked: false
+
+

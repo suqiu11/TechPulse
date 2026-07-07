@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/feedback_response.json",
+  "title": "FeedbackResponse",
+  "description": "TechPulse 反馈 API 响应契约。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "article_id",
+    "feedback_type",
+    "user_id"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["accepted", "already_recorded"]
+    },
+    "article_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "feedback_type": {
+      "type": "string",
+      "enum": ["useful", "useless", "mute_source"]
+    },
+    "source_blocked": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+"""TechPulse 管道模块导出。"""
+
+from pipeline.deduplicator import (
+    ArticleDeduplicator,
+    DeduplicationAction,
+    DeduplicationBatchResult,
+    DeduplicationOutcome,
+    FingerprintEngine,
+    SimHashEngine,
+    hamming_distance_hex,
+    preprocess_text_for_fingerprint,
+)
+from pipeline.feedback_service import (
+    FeedbackSubmitResult,
+    submit_feedback,
+    validate_feedback_request,
+)
+from pipeline.llm_client import (
+    ArticleScoringOutcome,
+    ArticleScoringService,
+    CircuitBreaker,
+    CircuitState,
+    DeepSeekLLMClient,
+    LLMClient,
+    LLMScoreResult,
+    LLMUnavailableError,
+    ScoringMethod,
+    build_deepseek_client,
+    compute_fallback_score,
+)
+from pipeline.push_filter import (
+    PushFilterDecision,
+    PushFilterReason,
+    filter_pushable_articles,
+    should_push_article,
+)
+from pipeline.pusher import PushBatchResult, PushService, build_notification_payload
+from pipeline.rules import (
+    ArticleSourceContext,
+    HardcoreArticle,
+    HardcoreUserConfig,
+    apply_hardcore_to_orm,
+    check_hardcore,
+    normalize_hardcore_text,
+    resolve_hardcore_source_type,
+)
+from pipeline.scraper import RawArticle, ScraperEngine, SourceManager, SourceRecord
+
+__all__ = [
+    "ArticleDeduplicator",
+    "ArticleScoringOutcome",
+    "ArticleScoringService",
+    "ArticleSourceContext",
+    "CircuitBreaker",
+    "CircuitState",
+    "DeepSeekLLMClient",
+    "DeduplicationAction",
+    "DeduplicationBatchResult",
+    "DeduplicationOutcome",
+    "FeedbackSubmitResult",
+    "FingerprintEngine",
+    "HardcoreArticle",
+    "HardcoreUserConfig",
+    "LLMClient",
+    "LLMScoreResult",
+    "LLMUnavailableError",
+    "PushBatchResult",
+    "PushFilterDecision",
+    "PushFilterReason",
+    "PushService",
+    "RawArticle",
+    "ScoringMethod",
+    "ScraperEngine",
+    "SimHashEngine",
+    "SourceManager",
+    "SourceRecord",
+    "apply_hardcore_to_orm",
+    "build_deepseek_client",
+    "build_notification_payload",
+    "check_hardcore",
+    "compute_fallback_score",
+    "filter_pushable_articles",
+    "hamming_distance_hex",
+    "normalize_hardcore_text",
+    "preprocess_text_for_fingerprint",
+    "resolve_hardcore_source_type",
+    "should_push_article",
+    "submit_feedback",
+    "validate_feedback_request",
+]

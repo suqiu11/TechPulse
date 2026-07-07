@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/user_feedbacks.json",
+  "title": "UserFeedback",
+  "description": "TechPulse 用户反馈数据契约。user_id + article_id 联合唯一，支持幂等写入与合并迁移。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "user_id",
+    "article_id",
+    "feedback_type",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "反馈记录唯一标识，通常为 UUID。"
+    },
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "提交反馈的用户标识，所有查询必须带 user_id 过滤。"
+    },
+    "article_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "被反馈的文章 ID，对应 articles.id；合并时外键迁移至主文章。"
+    },
+    "feedback_type": {
+      "type": "string",
+      "enum": ["useful", "useless", "mute_source"],
+      "description": "反馈类型：useful 表示有用，useless 表示没用，mute_source 表示屏蔽此源。"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "反馈最后更新时间，ISO 8601 格式（UTC）；用户可在历史记录中修改选择。"
+    }
+  }
+}

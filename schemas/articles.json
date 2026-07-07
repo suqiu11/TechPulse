@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/articles.json",
+  "title": "Article",
+  "description": "TechPulse 文章核心数据契约。所有记录必须携带 user_id 以支持多用户隔离。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "user_id",
+    "subscription_id",
+    "title",
+    "url",
+    "summary",
+    "fingerprint",
+    "url_hash",
+    "raw_score",
+    "priority_level",
+    "verdict",
+    "ironic_review",
+    "is_active",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "文章唯一标识，通常为 UUID。"
+    },
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "所属用户标识，所有查询必须带 user_id 过滤以实现多用户隔离。"
+    },
+    "subscription_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "来源订阅源 ID，对应 sources.id。"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "文章标题。"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1,
+      "maxLength": 2048,
+      "description": "文章原文链接，用于幂等去重（url_hash）。"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 8192,
+      "description": "文章摘要或正文片段，用于指纹计算与 LLM 评分。"
+    },
+    "fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[0-9a-fA-F]+$",
+      "description": "SimHash 指纹（十六进制字符串），由 FingerprintEngine 对分词预处理后的文本计算得出。"
+    },
+    "url_hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "description": "原文 URL 的 SHA-256 十六进制摘要，用于抓取幂等去重（约束 16）。"
+    },
+    "raw_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "LLM 或降级规则给出的原始质量分（1–5）。"
+    },
+    "priority_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "最终优先级（1–5），硬核置顶文章直接设为 5。"
+    },
+    "verdict": {
+      "type": "string",
+      "maxLength": 512,
+      "description": "LLM 输出的内容判定摘要，例如是否为营销水文。"
+    },
+    "ironic_review": {
+      "type": "string",
+      "maxLength": 4096,
+      "description": "LLM 生成的理性技术点评正文。"
+    },
+    "llm_prompt_hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "description": "LLM 请求原文 SHA-256 哈希，合规留痕（约束 32）；规则降级或跳过时为空。"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "文章是否有效；合并去重后旧记录设为 false。"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "文章入库时间，ISO 8601 格式（UTC）。"
+    },
+    "title_zh": {
+      "type": "string",
+      "maxLength": 1024,
+      "description": "英文文章的中文标题翻译（阶段 1.8），可为空。"
+    },
+    "summary_zh": {
+      "type": "string",
+      "maxLength": 8192,
+      "description": "英文文章的中文摘要翻译（阶段 1.8），可为空。"
+    },
+    "project_summary": {
+      "type": "string",
+      "maxLength": 4096,
+      "description": "GitHub Release 项目中文总结（阶段 1.8），可为空。"
+    }
+  }
+}

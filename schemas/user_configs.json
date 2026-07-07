@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/user_configs.json",
+  "title": "UserConfig",
+  "description": "TechPulse 用户配置数据契约。按 user_id 分区，支持多用户独立偏好设置。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "user_id",
+    "score_threshold",
+    "hardcore_keywords",
+    "muted_sources",
+    "muted_keywords"
+  ],
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "用户唯一标识，配置记录的主键与分区键。"
+    },
+    "score_threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "推送最低分数阈值，raw_score 低于此值的文章将被过滤。"
+    },
+    "hardcore_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "uniqueItems": true,
+      "description": "硬核置顶关键词列表，用户可自由增删，LLM 不会自动修改。"
+    },
+    "muted_sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "uniqueItems": true,
+      "description": "被屏蔽的订阅源 ID 列表，对应 sources.id。"
+    },
+    "muted_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "uniqueItems": true,
+      "description": "被屏蔽的标题/摘要关键词列表，命中则过滤文章。"
+    }
+  }
+}

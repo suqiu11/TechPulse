@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/llm_score_response.json",
+  "title": "LLMScoreResponse",
+  "description": "DeepSeek LLM 评分阶段强制返回的结构化 JSON 契约。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "score",
+    "comment",
+    "is_marketing"
+  ],
+  "properties": {
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "内容质量分（1–5），1 为纯营销水文，5 为硬核技术干货。"
+    },
+    "comment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "理性、挑剔的技术架构师风格点评。"
+    },
+    "is_marketing": {
+      "type": "boolean",
+      "description": "是否为营销导向内容。"
+    }
+  }
+}

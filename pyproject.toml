@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "techpulse"
+version = "0.1.0"
+description = "端云协同的自适应 AI 技术情报聚合 Agent（asyncio 由 Python 3.11+ 标准库提供）"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TechPulse Contributors" }]
+keywords = ["rss", "ai", "aggregator", "asyncio"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: AsyncIO",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content :: News/Diary",
+]
+
+dependencies = [
+    "sqlalchemy[asyncio]>=2.0.51,<2.1",
+    "alembic>=1.18.5,<2",
+    "structlog>=26.1.0,<27",
+    "httpx>=0.28.1,<0.29",
+    "feedparser>=6.0.12,<7",
+    "pyyaml>=6.0.3,<7",
+    "jieba>=0.42.1,<0.43",
+    "itsdangerous>=2.2.0,<3",
+    "aiosmtplib>=4.0.1,<5",
+    "aiosqlite>=0.22.1,<0.23",
+    "greenlet>=3.5.3,<4",
+    "python-dotenv>=1.1.0,<2",
+    "jsonschema>=4.23.0,<5",
+    "fastapi>=0.115.12,<0.116",
+    "uvicorn[standard]>=0.34.0,<0.35",
+]
+
+[project.scripts]
+techpulse = "techpulse.__main__:main"
+techpulse-api = "api.main:run"
+techpulse-run = "main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.5,<9",
+    "pytest-asyncio>=0.25.3,<0.26",
+    "jsonschema>=4.23.0,<5",
+    "ruff>=0.11.0,<0.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/techpulse/techpulse"
+Documentation = "https://github.com/techpulse/techpulse#readme"
+Repository = "https://github.com/techpulse/techpulse"
+
+[tool.hatch.build.targets.wheel]
+packages = ["techpulse", "core", "pipeline", "notifier", "api", "scheduler"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]

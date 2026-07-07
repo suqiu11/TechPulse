@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/article_merges.json",
+  "title": "ArticleMerge",
+  "description": "TechPulse 文章合并关联记录。parent 为合并后主文章，merged 为被合并失效的旧文章。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "parent_article_id",
+    "merged_article_id"
+  ],
+  "properties": {
+    "parent_article_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "合并后主文章 ID，对应 articles.id。"
+    },
+    "merged_article_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "被合并的旧文章 ID，合并后 is_active 设为 false。"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/dead_letters.json",
+  "title": "DeadLetter",
+  "description": "TechPulse 推送失败死信队列记录契约。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "user_id",
+    "article_id",
+    "idempotency_key",
+    "channel",
+    "payload",
+    "error_type",
+    "error_message",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "article_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["email"],
+      "description": "通知渠道标识。"
+    },
+    "payload": {
+      "type": "object",
+      "description": "原始 notification_payload 快照。"
+    },
+    "error_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "error_message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

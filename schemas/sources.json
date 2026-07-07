@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/sources.json",
+  "title": "Source",
+  "description": "TechPulse 订阅源数据契约。字段命名遵循 snake_case，与数据库表及 API 保持一致。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "url",
+    "type",
+    "fetch_interval_minutes",
+    "is_official",
+    "is_blocked"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "订阅源唯一标识，通常为 slug 或 UUID。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "订阅源显示名称。"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1,
+      "maxLength": 2048,
+      "description": "RSS/Atom 订阅地址或 GitHub Releases API 地址。"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["rss", "github_release"],
+      "description": "源类型：rss 表示标准 RSS/Atom 源；github_release 表示 GitHub Releases API 源。"
+    },
+    "fetch_interval_minutes": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 1440,
+      "description": "抓取间隔（分钟），自适应调度后限制在 10 分钟至 24 小时之间。"
+    },
+    "is_official": {
+      "type": "boolean",
+      "description": "是否为官方源（OpenAI/Google/Anthropic 等），用于硬核置顶与信号词即时推送判定。"
+    },
+    "is_blocked": {
+      "type": "boolean",
+      "description": "是否被全局或用户屏蔽，屏蔽后不再参与抓取与推送。"
+    }
+  }
+}

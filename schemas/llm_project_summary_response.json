@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/llm_project_summary_response.json",
+  "title": "LLMProjectSummaryResponse",
+  "description": "GitHub Release 项目总结 LLM 结构化输出契约（阶段 1.8）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_name",
+    "one_liner",
+    "key_changes",
+    "breaking_changes"
+  ],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "one_liner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "key_changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "breaking_changes": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "maxItems": 10
+    }
+  }
+}

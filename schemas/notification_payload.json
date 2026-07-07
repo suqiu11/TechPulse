@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techpulse.local/schemas/notification_payload.json",
+  "title": "NotificationPayload",
+  "description": "TechPulse 推送通知载荷契约，供 Notifier.send() 使用。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "user_id",
+    "article_id",
+    "title",
+    "url",
+    "ironic_review",
+    "feedback_gate_url",
+    "idempotency_key"
+  ],
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "article_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "ironic_review": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "feedback_gate_url": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "推送幂等键，通常为 user_id + article_id 组合（约束 16）。"
+    },
+    "is_hardcore": {
+      "type": "boolean",
+      "description": "是否为硬核置顶文章，用于邮件模板渲染。"
+    },
+    "project_summary": {
+      "type": "string",
+      "maxLength": 4096,
+      "description": "GitHub Release 项目中文总结（阶段 1.8）。"
+    },
+    "title_zh": {
+      "type": "string",
+      "maxLength": 1024,
+      "description": "中文标题翻译。"
+    },
+    "summary_zh": {
+      "type": "string",
+      "maxLength": 8192,
+      "description": "中文摘要翻译。"
+    },
+    "original_title": {
+      "type": "string",
+      "maxLength": 1024,
+      "description": "英文原文标题，翻译后邮件中以小字展示。"
+    },
+    "original_summary": {
+      "type": "string",
+      "maxLength": 8192,
+      "description": "英文原文摘要，翻译后邮件中以小字展示。"
+    }
+  }
+}
